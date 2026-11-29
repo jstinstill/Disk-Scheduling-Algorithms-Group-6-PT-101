@@ -25,14 +25,14 @@ def get_inputs():
     low = get_number(
         "Please enter a whole number for the MINIMUM disk cylinder (usually 0).",
         "Minimum Disk Cylinder: ",
-        minimum = 0,
+        minimum = 0, # Minimum value for the disk cylinder
         rule = "Cylinder numbers cannot be negative. Enter 0 or higher.")
 
     high = get_number(
         "Please enter a whole number for the MAXIMUM disk cylinder (example: 199).\n"
         "It must be greater than the minimum cylinder.",
         "Maximum Disk Cylinder: ",
-        minimum = low + 1,
+        minimum = low + 1, # Minimum value for the maximum cylinder must be greater than the minimum
         rule=f"The maximum must be GREATER than the minimum ({low}), "
              "so the disk range is invalid.")
 
@@ -40,13 +40,13 @@ def get_inputs():
         f"Please enter a whole number for the INITIAL HEAD position.\n"
         f"It must be inside the disk range ({low} to {high}).",
         "Initial Head Position: ",
-        minimum = low, maximum = high,
+        minimum = low, maximum = high, # Minimum and maximum values for the head position
         rule = f"The head must be inside the disk range ({low} to {high}).")
 
     n = get_number(
         "Please enter how many requests are in the queue (a whole number, at least 1).",
         "Number of Requests: ",
-        minimum = 1,
+        minimum = 1, # Minimum value for the number of requests
         rule = "There must be at least 1 request to schedule.")
 
     print(f"\nNow enter each request as a whole number from {low} to {high}.")
@@ -125,13 +125,12 @@ def total_movement(head, order):
 
 
 def show_result(name, head, requests, order):
-    print("\nDISK SCHEDULING -", name)
+    print("\n======== DISK SCHEDULING -", name,"========")
     print(EXPLAIN[name])
     print("\nInitial Head  :", head)
     print("Request Queue :", *requests)
 
-    print("\nService Sequence (the order the cylinders are visited):")
-    print(head, end="")
+    print("\nService Sequence: ", head, end="")
     for cylinder in order:
         print(" ->", cylinder, end="")
     print("\n")
@@ -213,11 +212,12 @@ while True:
     print("3. SCAN (Elevator)")
     print("4. Compare Algorithms")
     print("5. Exit")
-
+    
+    # Error handling: Get a valid choice from the user
     choice = get_number(
         "\nPlease enter the number of your choice (a whole number from 1 to 5).",
         "Select Algorithm: ",
-        minimum=1, maximum=5,
+        minimum = 1, maximum = 5,
         rule="That is not on the menu. Choose a number from 1 to 5.")
 
     if choice == 5:
