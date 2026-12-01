@@ -1,3 +1,10 @@
+# ============================================================
+# DISK SCHEDULING SIMULATOR
+# ============================================================
+# A Python-based simulation of disk scheduling algorithms.
+# Created for educational purposes in Operating Systems.
+# ============================================================
+
 def get_number(explanation, prompt, minimum=None, maximum=None, rule=""):
     if explanation != "":
         print("\n" + explanation)
