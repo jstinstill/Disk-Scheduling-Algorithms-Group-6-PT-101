@@ -1,4 +1,4 @@
-# Disk Scheduling Simulator
+# Disk Scheduling Simulator User Guide
 
 ## 1. Introduction
 
